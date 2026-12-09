@@ -240,7 +240,6 @@ def get_wp_content_cached(titles,r,verbose=True):
         # double Redis requests but nobody cares
         red_cached = r.get(f"page:content:{n_title}")
         if not red_cached:
-            # print(f"Will request web content for {title}")
             need_web_request.append(n_title)
         elif re.search(r"Проект\:", n_title):
             print(f"Will request web content for {n_title} (cache omitted)")

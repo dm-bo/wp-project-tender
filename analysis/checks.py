@@ -20,6 +20,7 @@ from .functions import (
     check_wp_pages_square_km,
     check_wp_pages_square_km_sup,
     check_wp_pages_square_m_sup,
+    check_wp_pages_watts,
     check_wp_links_in_text,
     check_wp_template_regexp,
     check_wp_icon_template,
@@ -185,22 +186,30 @@ CHECKS = [
     CheckDefinition(
         name="BadSquareKm",
         title="Страницы с кв км или кв. км",
-        descr="Желательно поменять на км².",
+        descr="Желательно поменять на {{tl|км2}}.",
         func=check_wp_pages_square_km,
     ),
 
     CheckDefinition(
         name="BadSquareKmSup",
         title="Страницы с <nowiki>км<sup>2</sup></nowiki>",
-        descr="Желательно поменять на км².",
+        descr="Желательно поменять на {{tl|км2}}.",
         func=check_wp_pages_square_km_sup,
     ),
 
     CheckDefinition(
         name="BadSquareMSup",
         title="Страницы с <nowiki>м<sup>2</sup></nowiki>",
-        descr="Желательно поменять на м².",
+        descr="Желательно поменять на {{tl|м2}}.",
         func=check_wp_pages_square_m_sup,
+    ),
+
+    CheckDefinition(
+        name="BadkWh",
+        title="Киловатт-часы",
+        descr="Сокращённо [[Киловатт-час]]ы следует указывать " +
+            "как кВт⋅ч, но не кВт/ч, кВт-ч, кВт.ч или кВтч.",
+        func=check_wp_pages_watts,
     ),
 
     CheckDefinition(
@@ -458,3 +467,15 @@ CHECKS = [
     # check_links_to_disambigs_fast(pages_content,r,script_config)
 
 ]
+
+# CHECKS = [
+
+    # CheckDefinition(
+        # name="kWh",
+        # title="Киловатт-часы",
+        # descr="Сокращённо [[Киловатт-час]]ы следует указывать " +
+            # "как кВт⋅ч, но не кВт/ч, кВт-ч или кВтч.",
+        # func=check_wp_pages_watts,
+    # ),
+
+# 

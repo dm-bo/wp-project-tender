@@ -48,7 +48,7 @@ def main():
     #result_pages = ["Проект:Холокост/Недостатки статей"]
     #result_pages = ["Проект:Православие/Недостатки статей/Православное богословие"]
     # result_pages = ['Проект:Вьетнам/Недостатки статей']
-    result_pages = ['Проект:Качество/Недостатки избранных списков']
+    # result_pages = ['Проект:Качество/Недостатки избранных списков']
 
     # DISAMBIGS CACHING
     ensure_disambigs_cache(red_con,script_config)
@@ -60,6 +60,7 @@ def main():
     for working_page in result_pages:
         print("\nWorking on", working_page)
 
+        # TODO function (same in clear_cache)
         raw_check_template = extract_raw_check_template(
             get_wp_content_cached([working_page],red_con)[0]['content'])
         # if not raw_check_template:

@@ -45,6 +45,18 @@ def check_wp_pages_square_km_sup(viet_pages_content):
             result.append(next_problem)
     return result
 
+def check_wp_pages_watts(viet_pages_content):
+    result = []
+    for page in viet_pages_content:
+        mc = re.findall(r"кВт\/ч", page['content'])
+        mc += re.findall(r"кВтч", page['content'])
+        mc += re.findall(r"кВт\-ч", page['content'])
+        mc += re.findall(r"кВт\.ч", page['content'])
+        if mc:
+            next_problem = ProblemPage(title=page['title'])
+            result.append(next_problem)
+    return result
+
 def check_wp_pages_bot_titles(viet_pages_content):
     result = []
     for page in viet_pages_content:
@@ -159,7 +171,8 @@ def check_wp_pages_direct_webarchive(viet_pages_content):
         mc = re.findall(r"\[http[s]*://web.archive.org[^ \]\n]*", page['content'])
         if mc:
             for m in mc:
-                samples.append(re.sub(r'\[http[s]*://web.archive.org/web/[0-9]*/', "", m))
+                m1 = re.sub(r'\[http[s]*://web.archive.org/web/[0-9]*/', "", m)
+                samples.append(m1.replace('http://','').replace('https://',''))
             result.append(ProblemPage(title=page['title'],counter=len(samples),samples=samples))
     return result
 
